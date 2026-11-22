@@ -72,8 +72,14 @@ not a substitute for reviewing the video.
 
 ### Browser limits and hosting
 
-- Static app with local `blob:` video URLs, no upload endpoint, analytics, database,
+- Static app with local `blob:` video URLs, no upload endpoint, database,
   or remote inference. All model/WASM requests go to the same website.
+- The published GitHub Pages site uses Google Analytics for basic visit metrics,
+  sharing the Personal Website stream (`G-6HQ3HT02XW`). Filter reports by page path
+  `/stroke-highlights/`. Analytics is disabled in development and on other hosts.
+  No custom events send video contents, filenames, poses, or shot lists. Keep
+  enhanced measurement disabled in the shared stream. Advertising signals are
+  disabled, and page URLs omit query strings and fragments.
 - Requires a current desktop browser with WebAssembly, Web Workers, OffscreenCanvas,
   and support for the input codec. H.264 MP4 is recommended. MOV does not guarantee
   HEVC support. Inputs are limited to 500 MB; shorter clips work best.
