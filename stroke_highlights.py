@@ -1,4 +1,4 @@
-"""Local Tennis RNN stroke detection and video compilation."""
+"""Local tennis shot detection and video compilation."""
 
 import argparse
 import csv
@@ -135,26 +135,22 @@ def parse_args(argv=None):
     parser.add_argument("input", type=Path, help="Source video")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--stroke", choices=["forehand", "backhand", "both"], default="both")
-    parser.add_argument("--classifier", choices=["tennis-rnn"], default="tennis-rnn",
-                        help="Tennis RNN is the only classifier (also the default)")
-    parser.add_argument("--tennis-rnn-threshold", type=lambda x: number(x, strict=True), default=.98,
-                        help="Minimum class probability; not calibrated accuracy")
-    parser.add_argument("--tennis-rnn-min-gap", type=lambda x: number(x, strict=True), default=2.0)
+    parser.add_argument("--threshold", type=lambda x: number(x, strict=True),
+                        help="Minimum shot probability (default: the model's recommended value)")
+    parser.add_argument("--min-gap", type=lambda x: number(x, strict=True),
+                        help="Minimum seconds between shots (default: the model's recommended value)")
     parser.add_argument("--events-csv", type=Path, help="Export an edited CSV, skipping inference")
     parser.add_argument("--analyze-only", action="store_true", help="Write proposals without exporting video")
-    parser.add_argument("--overwrite", action="store_true", help="Replace events/compilations; retain compatible score cache")
+    parser.add_argument("--overwrite", action="store_true", help="Replace events/compilations; reuse the saved analysis")
     parser.add_argument("--player", choices=["near"], default="near", help="Only the near player is supported")
     parser.add_argument("--handedness", choices=["right", "left"], default="right")
     parser.add_argument("--mirrored", action="store_true", help="Source video is horizontally mirrored")
     parser.add_argument("--before", type=lambda x: number(x), default=1.2)
     parser.add_argument("--after", type=lambda x: number(x, strict=True), default=.9)
-    parser.add_argument("--min-player-height", type=lambda x: number(x), default=.2)
     parser.add_argument("--limit", type=lambda x: number(x, strict=True), help="Analyze only this many seconds")
     args = parser.parse_args(argv)
-    if args.tennis_rnn_threshold > 1:
-        parser.error("--tennis-rnn-threshold must be in (0, 1]")
-    if args.min_player_height > 1:
-        parser.error("--min-player-height must be between 0 and 1")
+    if args.threshold is not None and args.threshold > 1:
+        parser.error("--threshold must be in (0, 1]")
     if args.events_csv and args.analyze_only:
         parser.error("--events-csv cannot be combined with --analyze-only")
     return args
@@ -178,14 +174,14 @@ def main(argv=None):
         if args.events_csv:
             events = read_events(args.events_csv, metadata["duration"])
         else:
-            from tennis_rnn_backend import analyze_tennis_rnn
+            from shot_classifier import PACKAGE, detect_shots
             from review_format import write_browser_review
-            print("Classifier: Tennis RNN; near player. Review strokes.csv.", flush=True)
-            events = analyze_tennis_rnn(source, metadata, args, args.output_dir)
+            print("Finding the near player's shots. This is much slower than real time.", flush=True)
+            events, detection = detect_shots(source, args, args.output_dir)
             write_events(args.output_dir / "strokes.csv", events)
             settings = {key: value for key, value in vars(args).items()
-                        if not isinstance(value, Path) and key not in {"overwrite", "analyze_only"}}
-            write_browser_review(args.output_dir / "stroke-review.json", source, metadata, events, "tennis-rnn", settings)
+                        if not isinstance(value, Path) and key not in {"overwrite", "analyze_only"}} | detection
+            write_browser_review(args.output_dir / "stroke-review.json", source, metadata, events, PACKAGE, settings)
             print(f"Saved shot lists in {args.output_dir}", flush=True)
         for label in ["forehand", "backhand", "unknown"]:
             print(f"{label}: {sum(e['stroke'] == label for e in events)}", flush=True)

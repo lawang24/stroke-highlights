@@ -1,7 +1,5 @@
-# Optimization regression instructions
+# Project instructions
 
-Before changing video decoding, frame selection, preprocessing, tracking, models or performance, read [docs/optimization-regression.md](docs/optimization-regression.md) and follow its baseline/candidate validation procedure.
+Shot detection comes from the pinned tennis-shot-classifier release: the npm package in `package.json` for the website and the Git tag in `pyproject.toml` for the Python CLI. Model accuracy is checked in the [tennis-shot-classifier](https://github.com/lawang24/tennis-shot-classifier) repository, not here. This repository has no accuracy gate; to change the model, move both pins to the new release.
 
-The active evaluation policy is `forehand-backhand-positives-v1`: `unsure` and `no_shot` are negatives; preserve every forehand/backhand positive and require zero false negatives for each positive class. Keep tracking failures diagnostic. Do not use old frozen metadata to exclude unsure clips, and do not collapse mixed positive detections to negative. Use the shared scorer and report false positives as well.
-
-Preserve immutable frozen datasets and raw human labels. Equivalent optimizations must also preserve full inputs and scores; clip accuracy alone is insufficient. Keep optimization work isolated. Do not merge or deploy without explicit user authorization.
+Keep work isolated. Do not merge or deploy without explicit user authorization.

@@ -1,15 +1,18 @@
 [project]
 name = "stroke-highlights"
 version = "0.1.0"
-description = "Local Tennis RNN stroke detection and video compilations."
+description = "Local tennis shot detection and video compilations."
 readme = "README.md"
 requires-python = ">=3.10,<3.13"
 dependencies = [
     "numpy>=1.26,<3",
-    "opencv-python>=4.8",
-    "tensorflow==2.20.0",
-    "h5py>=3.11",
+    # 5.1 recolors HDR (iPhone) footage, which changes what the models see. 4.13.0.92, the version
+    # locked here, is also the one the classifier release was locked with.
+    "opencv-python>=4.8,<5.1",
+    "tennis-shot-classifier @ git+https://github.com/lawang24/tennis-shot-classifier@v0.1.0",
 ]
 
 [tool.uv]
 package = false
+# onnxruntime stopped publishing Intel macOS wheels after 1.23.2. Keep the lock installable there.
+required-environments = ["sys_platform == 'darwin' and platform_machine == 'x86_64'"]

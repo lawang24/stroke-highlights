@@ -86,6 +86,94 @@ browser inference check used a local fixture page invoking the app's video-analy
 function; the embedded browser file chooser could not be automated in this check.
 The app's file-selection logic was unchanged.
 
+## 2026-12-14 — Move the Python CLI to tennis-shot-classifier v0.1.0
+
+**Change:** at the user's request, the CLI and the regression suggester use the
+released [tennis-shot-classifier](https://github.com/lawang24/tennis-shot-classifier)
+package, installed the way its README describes. The browser app still uses Tennis
+RNN: the package offers only a Python API and command line.
+
+The user saw the results below and chose to keep the change on 2026-12-14.
+
+**The regression gate fails.** On the 20 frozen clips, with default settings:
+
+| | Tennis RNN, browser (recorded 2026-11-15) | tennis-shot-classifier v0.1.0 |
+| --- | ---: | ---: |
+| Forehands missed, of 5 | 0 | **2** (clip-013, clip-019) |
+| Backhands missed, of 2 | 0 | 0 |
+| Negative clips with a false call, of 13 | 0 | **6** (clips 002, 003, 006, 007, 009, 021) |
+| Clips without tracking | 6 | 3 |
+
+Both missed forehands score highest as backhands, below the 0.95 threshold, so a
+lower threshold would add wrong labels rather than recover them. The corpus is small
+and comes from two recordings. On its own larger benchmark, the package reports 95.5%
+against 34.3% for Tennis RNN. Neither result settles which is better on new footage.
+[Full results](2026-12-14-tennis-shot-classifier-v0.1.0.json)
+
+Findings from the integration:
+
+- **Setup:** TensorFlow 2.20 has no Intel macOS build, so `uv sync` failed there. The
+  package does not need TensorFlow, and setup now works.
+- **Speed:** 10 seconds of video took 1 min 46 s on an Intel i7-9750H, including loading.
+- **Left-handers:** the package has no option for them, so the adapter flips the video. On
+  a 5-second left-handed clip this found the serve and forehand; unflipped, the
+  forehand was missed.
+- **Unreadable last frames:** v0.1.0 stops with a `KeyError` at the end of the analysis if
+  a file reports more frames than can be decoded. The adapter leaves those frames out.
+- **OpenCV 5.1** shifts the colors of HDR iPhone video by about 21 of 255 levels compared
+  with earlier versions. Clip results did not change, but the dependency stays below
+  5.1 to keep the models' input the same as the release's.
+
+## 2026-12-17 — Move the browser app to the tennis-shot-classifier npm package
+
+**Change:** the package was published to npm as
+[`tennis-shot-classifier` 0.1.0](https://www.npmjs.com/package/tennis-shot-classifier),
+and the user asked for the website to use it. **Detect shots** now calls its
+`analyzeVideo`, installed with `npm install` and set up with its
+`install-runtime` command, as its README describes. `package.json` pins exactly
+0.1.0. Tennis RNN, MoveNet, TensorFlow.js, the sequential decoder and their setup
+scripts are removed; the site build no longer needs Python.
+
+The npm models are byte-identical to the Python package's (same SHA-256 for all
+five), so both entry points run the same release.
+
+**The browser gate fails the same way as the CLI.** Fresh browser inference on the
+same 20 frozen clips (frozen-r26-5c6a5b5b9ed8, hashes verified), default settings,
+right-handed, Chrome 156 on an Intel i7-9750H:
+
+| | Tennis RNN, browser (recorded 2026-11-15) | npm package, browser | Python package (2026-12-14) |
+| --- | ---: | ---: | ---: |
+| Clips correct, of 20 | 20 | 12 | 12 |
+| Forehands missed, of 5 | 0 | **2** (clip-013, clip-019) | 2 (same clips) |
+| Backhands missed, of 2 | 0 | 0 | 0 |
+| Negative clips with a false call, of 13 | 0 | **6** (002, 003, 006, 007, 009, 021) | 6 (same clips) |
+| Clips without tracking | 6 | 3 (008, 012, 017) | 3 (same clips) |
+
+Every clip got the same verdict and the same number of scored windows as in the
+Python run. Shot times differ on 4 clips, by up to 0.8 s, and clip-009 has one false
+backhand instead of two, because the browser decodes video differently. Analysis took
+17–50 s per 4–6 s clip, 11 minutes for all 20.
+[Full results](2026-12-17-browser-regression-tennis-shot-classifier-v0.1.0.json)
+
+Other checks: a fresh copy with an empty npm cache installs with `npm ci` and builds
+with `npm run build`, leaving the lockfile unchanged. The production build works under a
+`/stroke-highlights/` subpath with the page's CSP. The site now downloads about 165 MB
+on the first detection, against about 5 MB before.
+
+On the 35-second `small-clip.mov`, **Detect shots** took about 3 min 20 s and found the
+same five shots as the CLI (three backhands, two forehands), 0.2–1.1 s later.
+
+## 2026-12-18 — Keep the browser switch; drop this repository's accuracy checks
+
+The user saw the browser results above, chose to keep the website on
+tennis-shot-classifier, and moved model accuracy checks to the
+[tennis-shot-classifier](https://github.com/lawang24/tennis-shot-classifier) repository.
+Removed here: the human review tool (`regression_review.py`, `web/dataset-review/`), the
+browser regression runner and shared scorer, the evaluation policy and its procedure doc,
+and the archived classifier comparison viewer (`review_comparison.py`, `web/comparison/`).
+The results in this log and the JSON files beside it stay as history. A new classifier
+release is adopted by moving the npm and Python pins together.
+
 ## Future entries
 
 For each experiment, append the date, hypothesis, exact source/model revisions,

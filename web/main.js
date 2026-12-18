@@ -1,5 +1,5 @@
 import { compilationRanges, validateEvents } from './detection.js';
-import { analyzeVideo, exportReel, waitForMedia } from './media.js';
+import { analyzeVideo, exportReel, preloadClassifier, waitForMedia } from './media.js';
 
 const $ = (id) => document.getElementById(id);
 const labels = ['forehand', 'backhand'];
@@ -161,9 +161,10 @@ async function chooseVideo(file) {
       $('drop-zone').hidden = true; $('source-panel').hidden = false;
       $('file-name').textContent = file.name;
       $('file-meta').textContent = `${formatTime(probe.duration)} · ${probe.videoWidth} × ${probe.videoHeight} · ${(file.size / 1024 / 1024).toFixed(1)} MB`;
-      $('reader-status').textContent = '';
       report('Video ready. Detect shots or add them manually.', 0);
       renderReview();
+      // Start loading the models (about 125 MB) while the video is reviewed.
+      try { preloadClassifier(); } catch {}
     } finally {
       probe.removeAttribute('src'); probe.load();
       if (!accepted) URL.revokeObjectURL(url);
@@ -203,9 +204,8 @@ $('settings').addEventListener('submit', event => {
   const settings = options();
   operation(async signal => {
     $('source-video').pause();
-    $('reader-status').textContent = '';
-    const events = await analyzeVideo(state.url, { ...settings, blob: state.file, onReader: text => { $('reader-status').textContent = text; } }, signal, report);
-    invalidateReels(); state.events = events; state.analyzed = true; state.classifier = 'tennis-rnn';
+    const events = await analyzeVideo(state.file, settings, signal, report);
+    invalidateReels(); state.events = events; state.analyzed = true; state.classifier = 'tennis-shot-classifier';
     renderReview();
     await compile(labels, signal);
   });

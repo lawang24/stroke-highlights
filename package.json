@@ -14,10 +14,7 @@
   "dependencies": {
     "@ffmpeg/core": "0.12.10",
     "@ffmpeg/ffmpeg": "0.12.15",
-    "@tensorflow/tfjs-backend-cpu": "4.9.0",
-    "@tensorflow/tfjs-core": "4.9.0",
-    "@tensorflow/tfjs-tflite": "0.0.1-alpha.10",
-    "mediabunny": "1.66.0"
+    "tennis-shot-classifier": "0.1.0"
   },
   "devDependencies": {
     "esbuild": "^0.25.12",

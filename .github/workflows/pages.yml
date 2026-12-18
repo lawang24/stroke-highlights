@@ -18,23 +18,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      UV_LOCKED: 'true'
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
           cache: npm
-      - uses: astral-sh/setup-uv@v10.3.3
-        with:
-          python-version: '3.12'
-          enable-cache: true
       - name: Install dependencies
-        run: |
-          npm ci
-          uv sync --locked
-      - name: Prepare model and browser runtime
+        run: npm ci
+      - name: Download and verify the classifier runtime
         run: npm run setup
       - name: Test browser code
         run: npm test

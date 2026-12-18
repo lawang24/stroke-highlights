@@ -1,0 +1,819 @@
+{
+  "date": "2026-12-14",
+  "package": "tennis-shot-classifier 0.1.0",
+  "commit": "e3b7a092d469dc20d58efcc54fdd42b72216cdcd",
+  "checkpoint_sha256": "2925ecaf204bf5022d43270b47885dcc9f357d57b044986d699541488d81ccab",
+  "settings": {
+    "mirrored": false,
+    "handedness": "right",
+    "threshold": 0.95,
+    "min_gap": 1.5
+  },
+  "gate_passed": false,
+  "dataset": {
+    "snapshot": "frozen-r26-5c6a5b5b9ed8.json",
+    "sha256": "5c6a5b5b9ed863ea018d4ce6484238d366c32c6a320f8ae13400ed873d1a8b65",
+    "note": "Same annotation revision (26) as the documented a895bb7c8595 snapshot, which was not available. This file was frozen again on 2026-11-28. Clip and source hashes were verified against it."
+  },
+  "baseline": "2026-11-15-browser-regression-positives-baseline.json (recorded browser Tennis RNN run, not repeated)",
+  "environment": {
+    "machine": "Intel Core i7-9750H, macOS",
+    "python": "3.10",
+    "opencv": "4.13.0.92 (locked)",
+    "onnxruntime": "1.23.2"
+  },
+  "metrics": {
+    "scoringPolicy": "forehand-backhand-positives-v1",
+    "total": 20,
+    "correct": 12,
+    "accuracy": 0.6,
+    "trackingFailures": 3,
+    "policy": "Human unsure and no_shot are negative. No forehand/backhand events means negative, including tracking failures. Any forehand/backhand detection counts as a positive; mixed positives cannot pass as negative. Clip labels only; no detection/contact timing checks.",
+    "perClass": {
+      "forehand": {
+        "support": 5,
+        "correct": 3,
+        "predicted": 5,
+        "falsePositives": 2,
+        "falseNegatives": 2,
+        "precision": 0.6,
+        "recall": 0.6
+      },
+      "backhand": {
+        "support": 2,
+        "correct": 2,
+        "predicted": 6,
+        "falsePositives": 4,
+        "falseNegatives": 0,
+        "precision": 0.3333333333333333,
+        "recall": 1
+      },
+      "no_shot": {
+        "support": 13,
+        "correct": 7,
+        "predicted": 9,
+        "falsePositives": 2,
+        "falseNegatives": 6,
+        "precision": 0.7777777777777778,
+        "recall": 0.5384615384615384
+      }
+    },
+    "confusion": {
+      "forehand": {
+        "forehand": 3,
+        "backhand": 0,
+        "no_shot": 2,
+        "mixed": 0
+      },
+      "backhand": {
+        "forehand": 0,
+        "backhand": 2,
+        "no_shot": 0,
+        "mixed": 0
+      },
+      "no_shot": {
+        "forehand": 2,
+        "backhand": 4,
+        "no_shot": 7,
+        "mixed": 0
+      }
+    },
+    "clips": [
+      {
+        "clipId": "clip-001",
+        "humanLabel": "backhand",
+        "expected": "backhand",
+        "predicted": "backhand",
+        "predictedPositives": [
+          "backhand"
+        ],
+        "correct": true,
+        "classifiedWindows": 61,
+        "reason": null
+      },
+      {
+        "clipId": "clip-002",
+        "humanLabel": "no_shot",
+        "expected": "no_shot",
+        "predicted": "backhand",
+        "predictedPositives": [
+          "backhand"
+        ],
+        "correct": false,
+        "classifiedWindows": 61,
+        "reason": null
+      },
+      {
+        "clipId": "clip-003",
+        "humanLabel": "no_shot",
+        "expected": "no_shot",
+        "predicted": "forehand",
+        "predictedPositives": [
+          "forehand"
+        ],
+        "correct": false,
+        "classifiedWindows": 111,
+        "reason": null
+      },
+      {
+        "clipId": "clip-004",
+        "humanLabel": "no_shot",
+        "expected": "no_shot",
+        "predicted": "no_shot",
+        "predictedPositives": [],
+        "correct": true,
+        "classifiedWindows": 61,
+        "reason": null
+      },
+      {
+        "clipId": "clip-005",
+        "humanLabel": "no_shot",
+        "expected": "no_shot",
+        "predicted": "no_shot",
+        "predictedPositives": [],
+        "correct": true,
+        "classifiedWindows": 121,
+        "reason": null
+      },
+      {
+        "clipId": "clip-006",
+        "humanLabel": "no_shot",
+        "expected": "no_shot",
+        "predicted": "forehand",
+        "predictedPositives": [
+          "forehand"
+        ],
+        "correct": false,
+        "classifiedWindows": 121,
+        "reason": null
+      },
+      {
+        "clipId": "clip-007",
+        "humanLabel": "no_shot",
+        "expected": "no_shot",
+        "predicted": "backhand",
+        "predictedPositives": [
+          "backhand"
+        ],
+        "correct": false,
+        "classifiedWindows": 61,
+        "reason": null
+      },
+      {
+        "clipId": "clip-008",
+        "humanLabel": "no_shot",
+        "expected": "no_shot",
+        "predicted": "no_shot",
+        "predictedPositives": [],
+        "correct": true,
+        "classifiedWindows": 0,
+        "reason": "insufficient_tracked_poses"
+      },
+      {
+        "clipId": "clip-009",
+        "humanLabel": "no_shot",
+        "expected": "no_shot",
+        "predicted": "backhand",
+        "predictedPositives": [
+          "backhand"
+        ],
+        "correct": false,
+        "classifiedWindows": 121,
+        "reason": null
+      },
+      {
+        "clipId": "clip-010",
+        "humanLabel": "forehand",
+        "expected": "forehand",
+        "predicted": "forehand",
+        "predictedPositives": [
+          "forehand"
+        ],
+        "correct": true,
+        "classifiedWindows": 121,
+        "reason": null
+      },
+      {
+        "clipId": "clip-012",
+        "humanLabel": "no_shot",
+        "expected": "no_shot",
+        "predicted": "no_shot",
+        "predictedPositives": [],
+        "correct": true,
+        "classifiedWindows": 0,
+        "reason": "insufficient_tracked_poses"
+      },
+      {
+        "clipId": "clip-013",
+        "humanLabel": "forehand",
+        "expected": "forehand",
+        "predicted": "no_shot",
+        "predictedPositives": [],
+        "correct": false,
+        "classifiedWindows": 121,
+        "reason": null
+      },
+      {
+        "clipId": "clip-014",
+        "humanLabel": "no_shot",
+        "expected": "no_shot",
+        "predicted": "no_shot",
+        "predictedPositives": [],
+        "correct": true,
+        "classifiedWindows": 61,
+        "reason": null
+      },
+      {
+        "clipId": "clip-015",
+        "humanLabel": "forehand",
+        "expected": "forehand",
+        "predicted": "forehand",
+        "predictedPositives": [
+          "forehand"
+        ],
+        "correct": true,
+        "classifiedWindows": 61,
+        "reason": null
+      },
+      {
+        "clipId": "clip-016",
+        "humanLabel": "forehand",
+        "expected": "forehand",
+        "predicted": "forehand",
+        "predictedPositives": [
+          "forehand"
+        ],
+        "correct": true,
+        "classifiedWindows": 61,
+        "reason": null
+      },
+      {
+        "clipId": "clip-017",
+        "humanLabel": "no_shot",
+        "expected": "no_shot",
+        "predicted": "no_shot",
+        "predictedPositives": [],
+        "correct": true,
+        "classifiedWindows": 0,
+        "reason": "insufficient_tracked_poses"
+      },
+      {
+        "clipId": "clip-018",
+        "humanLabel": "backhand",
+        "expected": "backhand",
+        "predicted": "backhand",
+        "predictedPositives": [
+          "backhand"
+        ],
+        "correct": true,
+        "classifiedWindows": 61,
+        "reason": null
+      },
+      {
+        "clipId": "clip-019",
+        "humanLabel": "forehand",
+        "expected": "forehand",
+        "predicted": "no_shot",
+        "predictedPositives": [],
+        "correct": false,
+        "classifiedWindows": 61,
+        "reason": null
+      },
+      {
+        "clipId": "clip-020",
+        "humanLabel": "no_shot",
+        "expected": "no_shot",
+        "predicted": "no_shot",
+        "predictedPositives": [],
+        "correct": true,
+        "classifiedWindows": 31,
+        "reason": null
+      },
+      {
+        "clipId": "clip-021",
+        "humanLabel": "no_shot",
+        "expected": "no_shot",
+        "predicted": "backhand",
+        "predictedPositives": [
+          "backhand"
+        ],
+        "correct": false,
+        "classifiedWindows": 121,
+        "reason": null
+      }
+    ],
+    "mismatches": [
+      {
+        "clipId": "clip-002",
+        "humanLabel": "no_shot",
+        "expected": "no_shot",
+        "predicted": "backhand",
+        "predictedPositives": [
+          "backhand"
+        ],
+        "correct": false,
+        "classifiedWindows": 61,
+        "reason": null
+      },
+      {
+        "clipId": "clip-003",
+        "humanLabel": "no_shot",
+        "expected": "no_shot",
+        "predicted": "forehand",
+        "predictedPositives": [
+          "forehand"
+        ],
+        "correct": false,
+        "classifiedWindows": 111,
+        "reason": null
+      },
+      {
+        "clipId": "clip-006",
+        "humanLabel": "no_shot",
+        "expected": "no_shot",
+        "predicted": "forehand",
+        "predictedPositives": [
+          "forehand"
+        ],
+        "correct": false,
+        "classifiedWindows": 121,
+        "reason": null
+      },
+      {
+        "clipId": "clip-007",
+        "humanLabel": "no_shot",
+        "expected": "no_shot",
+        "predicted": "backhand",
+        "predictedPositives": [
+          "backhand"
+        ],
+        "correct": false,
+        "classifiedWindows": 61,
+        "reason": null
+      },
+      {
+        "clipId": "clip-009",
+        "humanLabel": "no_shot",
+        "expected": "no_shot",
+        "predicted": "backhand",
+        "predictedPositives": [
+          "backhand"
+        ],
+        "correct": false,
+        "classifiedWindows": 121,
+        "reason": null
+      },
+      {
+        "clipId": "clip-013",
+        "humanLabel": "forehand",
+        "expected": "forehand",
+        "predicted": "no_shot",
+        "predictedPositives": [],
+        "correct": false,
+        "classifiedWindows": 121,
+        "reason": null
+      },
+      {
+        "clipId": "clip-019",
+        "humanLabel": "forehand",
+        "expected": "forehand",
+        "predicted": "no_shot",
+        "predictedPositives": [],
+        "correct": false,
+        "classifiedWindows": 61,
+        "reason": null
+      },
+      {
+        "clipId": "clip-021",
+        "humanLabel": "no_shot",
+        "expected": "no_shot",
+        "predicted": "backhand",
+        "predictedPositives": [
+          "backhand"
+        ],
+        "correct": false,
+        "classifiedWindows": 121,
+        "reason": null
+      }
+    ]
+  },
+  "runs": [
+    {
+      "clipId": "clip-001",
+      "classifiedWindows": 61,
+      "events": [
+        {
+          "time": 2.333,
+          "start": 1.133,
+          "end": 3.233,
+          "stroke": "backhand",
+          "score": 0.9883
+        }
+      ]
+    },
+    {
+      "clipId": "clip-002",
+      "classifiedWindows": 61,
+      "events": [
+        {
+          "time": 1.5,
+          "start": 0.3,
+          "end": 2.4,
+          "stroke": "backhand",
+          "score": 0.9889
+        }
+      ]
+    },
+    {
+      "clipId": "clip-003",
+      "classifiedWindows": 111,
+      "events": [
+        {
+          "time": 1.933,
+          "start": 0.733,
+          "end": 2.833,
+          "stroke": "forehand",
+          "score": 0.9595
+        }
+      ]
+    },
+    {
+      "clipId": "clip-004",
+      "classifiedWindows": 61,
+      "events": []
+    },
+    {
+      "clipId": "clip-005",
+      "classifiedWindows": 121,
+      "events": []
+    },
+    {
+      "clipId": "clip-006",
+      "classifiedWindows": 121,
+      "events": [
+        {
+          "time": 2.6,
+          "start": 1.4,
+          "end": 3.5,
+          "stroke": "forehand",
+          "score": 0.96
+        }
+      ]
+    },
+    {
+      "clipId": "clip-007",
+      "classifiedWindows": 61,
+      "events": [
+        {
+          "time": 2.833,
+          "start": 1.633,
+          "end": 3.733,
+          "stroke": "backhand",
+          "score": 0.985
+        }
+      ]
+    },
+    {
+      "clipId": "clip-008",
+      "classifiedWindows": 0,
+      "events": []
+    },
+    {
+      "clipId": "clip-009",
+      "classifiedWindows": 121,
+      "events": [
+        {
+          "time": 2.933,
+          "start": 1.733,
+          "end": 3.833,
+          "stroke": "backhand",
+          "score": 0.9857
+        },
+        {
+          "time": 4.833,
+          "start": 3.633,
+          "end": 5.733,
+          "stroke": "backhand",
+          "score": 0.9783
+        }
+      ]
+    },
+    {
+      "clipId": "clip-010",
+      "classifiedWindows": 121,
+      "events": [
+        {
+          "time": 4.1,
+          "start": 2.9,
+          "end": 5.0,
+          "stroke": "forehand",
+          "score": 0.959
+        }
+      ]
+    },
+    {
+      "clipId": "clip-012",
+      "classifiedWindows": 0,
+      "events": []
+    },
+    {
+      "clipId": "clip-013",
+      "classifiedWindows": 121,
+      "events": []
+    },
+    {
+      "clipId": "clip-014",
+      "classifiedWindows": 61,
+      "events": []
+    },
+    {
+      "clipId": "clip-015",
+      "classifiedWindows": 61,
+      "events": [
+        {
+          "time": 2.833,
+          "start": 1.633,
+          "end": 3.733,
+          "stroke": "forehand",
+          "score": 0.9855
+        }
+      ]
+    },
+    {
+      "clipId": "clip-016",
+      "classifiedWindows": 61,
+      "events": [
+        {
+          "time": 2.067,
+          "start": 0.867,
+          "end": 2.967,
+          "stroke": "forehand",
+          "score": 0.9843
+        }
+      ]
+    },
+    {
+      "clipId": "clip-017",
+      "classifiedWindows": 0,
+      "events": []
+    },
+    {
+      "clipId": "clip-018",
+      "classifiedWindows": 61,
+      "events": [
+        {
+          "time": 2.333,
+          "start": 1.133,
+          "end": 3.233,
+          "stroke": "backhand",
+          "score": 0.9933
+        }
+      ]
+    },
+    {
+      "clipId": "clip-019",
+      "classifiedWindows": 61,
+      "events": []
+    },
+    {
+      "clipId": "clip-020",
+      "classifiedWindows": 31,
+      "events": []
+    },
+    {
+      "clipId": "clip-021",
+      "classifiedWindows": 121,
+      "events": [
+        {
+          "time": 3.933,
+          "start": 2.733,
+          "end": 4.833,
+          "stroke": "backhand",
+          "score": 0.9554
+        }
+      ]
+    }
+  ],
+  "opencv_5_1_0_95": {
+    "note": "The same clips with the version an unpinned install resolves to. Same clip results.",
+    "perClass": {
+      "forehand": {
+        "support": 5,
+        "correct": 3,
+        "predicted": 5,
+        "falsePositives": 2,
+        "falseNegatives": 2,
+        "precision": 0.6,
+        "recall": 0.6
+      },
+      "backhand": {
+        "support": 2,
+        "correct": 2,
+        "predicted": 6,
+        "falsePositives": 4,
+        "falseNegatives": 0,
+        "precision": 0.3333333333333333,
+        "recall": 1
+      },
+      "no_shot": {
+        "support": 13,
+        "correct": 7,
+        "predicted": 9,
+        "falsePositives": 2,
+        "falseNegatives": 6,
+        "precision": 0.7777777777777778,
+        "recall": 0.5384615384615384
+      }
+    },
+    "runs": [
+      {
+        "clipId": "clip-001",
+        "classifiedWindows": 61,
+        "events": [
+          {
+            "time": 2.333,
+            "start": 1.133,
+            "end": 3.233,
+            "stroke": "backhand",
+            "score": 0.9891
+          }
+        ]
+      },
+      {
+        "clipId": "clip-002",
+        "classifiedWindows": 61,
+        "events": [
+          {
+            "time": 1.533,
+            "start": 0.333,
+            "end": 2.433,
+            "stroke": "backhand",
+            "score": 0.9913
+          }
+        ]
+      },
+      {
+        "clipId": "clip-003",
+        "classifiedWindows": 111,
+        "events": [
+          {
+            "time": 1.933,
+            "start": 0.733,
+            "end": 2.833,
+            "stroke": "forehand",
+            "score": 0.9595
+          }
+        ]
+      },
+      {
+        "clipId": "clip-004",
+        "classifiedWindows": 61,
+        "events": []
+      },
+      {
+        "clipId": "clip-005",
+        "classifiedWindows": 121,
+        "events": []
+      },
+      {
+        "clipId": "clip-006",
+        "classifiedWindows": 121,
+        "events": [
+          {
+            "time": 2.633,
+            "start": 1.433,
+            "end": 3.533,
+            "stroke": "forehand",
+            "score": 0.9621
+          }
+        ]
+      },
+      {
+        "clipId": "clip-007",
+        "classifiedWindows": 61,
+        "events": [
+          {
+            "time": 2.833,
+            "start": 1.633,
+            "end": 3.733,
+            "stroke": "backhand",
+            "score": 0.9853
+          }
+        ]
+      },
+      {
+        "clipId": "clip-008",
+        "classifiedWindows": 0,
+        "events": []
+      },
+      {
+        "clipId": "clip-009",
+        "classifiedWindows": 121,
+        "events": [
+          {
+            "time": 3.733,
+            "start": 2.533,
+            "end": 4.633,
+            "stroke": "backhand",
+            "score": 0.9896
+          }
+        ]
+      },
+      {
+        "clipId": "clip-010",
+        "classifiedWindows": 121,
+        "events": [
+          {
+            "time": 4.1,
+            "start": 2.9,
+            "end": 5,
+            "stroke": "forehand",
+            "score": 0.9583
+          }
+        ]
+      },
+      {
+        "clipId": "clip-012",
+        "classifiedWindows": 0,
+        "events": []
+      },
+      {
+        "clipId": "clip-013",
+        "classifiedWindows": 121,
+        "events": []
+      },
+      {
+        "clipId": "clip-014",
+        "classifiedWindows": 61,
+        "events": []
+      },
+      {
+        "clipId": "clip-015",
+        "classifiedWindows": 61,
+        "events": [
+          {
+            "time": 3,
+            "start": 1.8,
+            "end": 3.9,
+            "stroke": "forehand",
+            "score": 0.973
+          }
+        ]
+      },
+      {
+        "clipId": "clip-016",
+        "classifiedWindows": 61,
+        "events": [
+          {
+            "time": 2.467,
+            "start": 1.267,
+            "end": 3.367,
+            "stroke": "forehand",
+            "score": 0.9824
+          }
+        ]
+      },
+      {
+        "clipId": "clip-017",
+        "classifiedWindows": 0,
+        "events": []
+      },
+      {
+        "clipId": "clip-018",
+        "classifiedWindows": 61,
+        "events": [
+          {
+            "time": 2.333,
+            "start": 1.133,
+            "end": 3.233,
+            "stroke": "backhand",
+            "score": 0.9939
+          }
+        ]
+      },
+      {
+        "clipId": "clip-019",
+        "classifiedWindows": 61,
+        "events": []
+      },
+      {
+        "clipId": "clip-020",
+        "classifiedWindows": 31,
+        "events": []
+      },
+      {
+        "clipId": "clip-021",
+        "classifiedWindows": 121,
+        "events": [
+          {
+            "time": 3.167,
+            "start": 1.967,
+            "end": 4.067,
+            "stroke": "backhand",
+            "score": 0.9713
+          }
+        ]
+      }
+    ]
+  }
+}

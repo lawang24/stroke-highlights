@@ -1,3 +1,14 @@
+// Only forehands and backhands are compiled. Other strokes stay as excluded `unknown` rows,
+// as in the Python CLI's shot list.
+export function shotsToEvents({ events, duration }, { before = 1.2, after = .9 } = {}) {
+  const round = t => Math.round(t * 1000) / 1000;
+  return events.map(({ time, stroke, score }, i) => {
+    const known = stroke === 'forehand' || stroke === 'backhand';
+    return { id: i + 1, time, start: round(Math.max(0, time - before)), end: round(Math.min(duration, time + after)),
+      stroke: known ? stroke : 'unknown', score, include: known, reason: `Tennis Shot Classifier: ${stroke}` };
+  });
+}
+
 export function compilationRanges(events, stroke) {
   const merged = [];
   for (const e of events.filter(e => e.include && e.stroke === stroke).sort((a, b) => a.start - b.start)) {

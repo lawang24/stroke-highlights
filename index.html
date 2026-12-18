@@ -33,7 +33,6 @@
         </div>
         <form id="settings" class="settings" aria-labelledby="settings-title">
           <h2 id="settings-title">Detection</h2>
-          <p class="hint" id="reader-status" aria-live="polite"></p>
           <label for="handedness">Playing hand</label>
           <select id="handedness"><option value="right">Right-handed</option><option value="left">Left-handed</option></select>
           <div class="timing-fields">
@@ -42,7 +41,7 @@
           </div>
           <label class="checkbox-label"><input id="mirrored" type="checkbox" /> Mirrored video</label>
           <button id="analyze" class="primary" type="submit" disabled>Detect shots</button>
-          <p class="hint">Tracks the near-court player. Use a fixed camera behind the baseline with the player fully visible.</p>
+          <p class="hint">Finds the near player's forehands and backhands. Use a fixed camera behind the baseline with the player fully visible. Analysis is slower than real time; the first run downloads about 125 MB of models.</p>
         </form>
       </div>
       <div id="status-panel" class="status-panel" hidden>
@@ -86,8 +85,8 @@
       </div>
     </section>
     <footer class="hint">
-      Shot recognition uses the pretrained Tennis RNN model from
-      <a href="https://github.com/antoinekeller/tennis_shot_recognition" target="_blank" rel="noopener noreferrer">antoinekeller/tennis_shot_recognition</a>.
+      Shot recognition uses <a href="https://github.com/lawang24/tennis-shot-classifier" target="_blank" rel="noopener noreferrer">tennis-shot-classifier</a> 0.1.0.
+      Its pose and racket models are Ultralytics YOLO26 models under the AGPL-3.0.
     </footer>
   </main>
   <script type="module" src="/web/analytics.js"></script>
