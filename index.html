@@ -6,10 +6,18 @@
   <meta name="description" content="Review tennis shots and create video compilations locally in your browser." />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com; style-src 'self'; img-src 'self' blob: data: https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self' ws://127.0.0.1:* ws://localhost:* https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <title>Stroke Highlights</title>
+  <link rel="stylesheet" href="/web/site-bar.css" />
   <link rel="stylesheet" href="/web/style.css" />
 </head>
 <body>
   <main>
+    <header class="site-bar">
+      <a class="site-brand" href="https://tennisshots.net/"><span class="site-ball" aria-hidden="true"></span>Tennis Shots</a>
+      <nav class="site-tabs" aria-label="Tennis Shots tools">
+        <a href="https://tennisshots.net/">Classifier</a>
+        <a href="https://highlights.tennisshots.net/" aria-current="page">Highlights</a>
+      </nav>
+    </header>
     <header class="app-header">
       <h1>Stroke Highlights</h1>
       <span class="muted">Processed locally in your browser</span>
