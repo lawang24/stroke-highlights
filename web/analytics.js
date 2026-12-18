@@ -1,7 +1,7 @@
-// Share the Personal Website GA4 stream; only collect on the published site.
-const measurementId = 'G-6HQ3HT02XW';
-if (import.meta.env.PROD && window.location.origin === 'https://lawang24.github.io'
-    && window.location.pathname.startsWith('/stroke-highlights/')) {
+// The same tennisshots.net GA4 web stream as the classifier, so a visit that crosses both tabs
+// stays one session; reports tell the sites apart by Hostname. Only collect on the published site.
+const measurementId = 'G-SQC0M9VNGR';
+if (import.meta.env.PROD && window.location.origin === 'https://highlights.tennisshots.net') {
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   gtag('js', new Date());
